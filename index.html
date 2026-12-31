@@ -31,7 +31,7 @@ button{font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:
 button.secondary{background:transparent;color:#e5bd60;box-shadow:none}
 button:active{transform:scale(.97)}
 .micro{text-align:center;color:#727e9e;font-size:10px;letter-spacing:1px}
-#ritual{display:none}
+#ritual{display:block;margin-top:32px;padding-top:24px;border-top:1px solid #b78c3a55} #home{min-height:75svh} html{scroll-behavior:smooth}
 .timer{font: bold clamp(40px,12vw,56px)/1 Georgia,serif;text-align:center;letter-spacing:2px;margin:7px 0 6px;font-variant-numeric:tabular-nums}
 .instruction{text-align:center;font-size:13px;color:#e9e4d4;margin:13px 0 14px;min-height:20px}
 .actionrow{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
@@ -67,17 +67,17 @@ button:active{transform:scale(.97)}
   <div class="date" id="homeDate">2026 年 12 月 31 日 · 迎接 2027 年</div>
   <div class="note" id="homeNote">愿新的一年，所愿皆所得。</div>
   <div class="buttons"><button id="listenHome">试听钟声</button><button class="secondary" id="start">开始仪式</button></div>
-  <div class="micro">建议在午夜 00:00，跟随钟声完成 12 颗葡萄</div>
+  <div class="micro">向下滑动 ↓ 即可进入葡萄仪式</div>
  </section>
  <section id="ritual">
   <div class="timer" id="ritualTime">00:00:01</div>
-  <div class="date">2027 年 1 月 1 日 · 新年快乐</div>
+  <div class="date">跟随钟声 · 十二个月的心愿</div>
   <div class="instruction" id="instruction">第 1 声｜吃第 1 颗葡萄，许下 1 月的愿望。</div>
   <div class="actionrow"><button id="listen">试听钟声</button><button class="secondary" id="stop">停止播放</button></div>
   <div class="progress" id="progress"></div>
   <div class="grapes" id="grapes"></div>
   <div class="tap-hint" id="tapHint">点击金色描边的葡萄，完成这一月的愿望</div>
-  <div class="rules"><b>🍇 仪式说明：</b>23:59:40 左右开始准备好葡萄，月亮升起时，跟随钟声依次吃下 12 颗葡萄。每一颗代表新的一年中的一个月份。<br><b>✨ 小提示：</b>每声钟响吃一颗，心中默念当月愿望。请根据自己的节奏慢慢完成，不必着急。</div>
+  <div class="rules"><b>🍇 仪式说明：</b>提前准备好葡萄，午夜时，跟随钟声依次吃下 12 颗葡萄。每一颗代表新的一年中的一个月份。<br><b>✨ 小提示：</b>每声钟响吃一颗，心中默念当月愿望。请根据自己的节奏慢慢完成，不必着急。</div>
  </section>
  <section class="final" id="final">
   <div class="clock-wrap"><div class="clock-cap"></div><div class="clock"><span class="roman xii">XII</span><span class="roman iii">III</span><span class="roman vi">VI</span><span class="roman ix">IX</span><i class="hand h1"></i><i class="hand h2"></i><i class="pin"></i></div></div>
@@ -91,22 +91,22 @@ let eaten=0,started=false,audioCtx=null,ringTimer=null,elapsed=0;
 const target=new Date(2027,0,1,0,0,0);
 function pad(n){return String(n).padStart(2,'0')}
 function tick(){
- const now=new Date();
- const diff=target-now;
- if(diff>0){let s=Math.floor(diff/1000);$('homeTime').textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;$('homeDate').textContent='距离 2027 年 1 月 1 日还有 '+Math.floor(s/3600)+' 小时 '+Math.floor(s%3600/60)+' 分钟';}
- else if(!started && now.getFullYear()>=2027){$('homeTime').textContent='00:00:00';}
- if(started){elapsed++;$('ritualTime').textContent=`00:00:${pad(elapsed%60)}`;}
+ const n=new Date(), time=[n.getHours(),n.getMinutes(),n.getSeconds()].map(pad).join(':');
+ $('homeTime').textContent=time; $('ritualTime').textContent=time;
+ $('homeDate').textContent=`${n.getFullYear()} 年 ${n.getMonth()+1} 月 ${n.getDate()} 日`;
+ document.querySelectorAll('.hand.h1').forEach(e=>e.style.transform=`rotate(${n.getHours()*30+n.getMinutes()/2}deg)`);
+ document.querySelectorAll('.hand.h2').forEach(e=>e.style.transform=`rotate(${n.getMinutes()*6+n.getSeconds()/10}deg)`);
 }
-setInterval(tick,1000);tick();
+setInterval(tick,250);tick();
 function bell(){
  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let t=audioCtx.currentTime;
  [0,0.18].forEach((d,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=i?1320:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(g);g.connect(audioCtx.destination);o.start(t+d);o.stop(t+d+1.15)});}
  catch(e){}
 }
-function startRings(){stopRings();bell();ringTimer=setInterval(()=>{if(eaten<12)bell();},3000)}
+function startRings(){stopRings();let count=1;bell();ringTimer=setInterval(()=>{if(count>=12||eaten>=12){stopRings();return;}bell();count++;},3000)}
 function stopRings(){if(ringTimer){clearInterval(ringTimer);ringTimer=null}}
 function makeRitual(){
- $('home').style.display='none';$('final').style.display='none';$('ritual').style.display='block';
+ $('final').style.display='none';$('ritual').style.display='block';
  $('progress').innerHTML='';$('grapes').innerHTML='';
  for(let i=0;i<12;i++){let c=document.createElement('div');c.className='check';c.id='check'+i;c.textContent='';$('progress').appendChild(c);
  let g=document.createElement('button');g.className='grape'+(i===6?' green':'');g.textContent=i+1;g.type='button';g.setAttribute('aria-label',`第${i+1}颗葡萄`);g.addEventListener('click',()=>eat(i));g.id='grape'+i;$('grapes').appendChild(g);}
@@ -116,11 +116,12 @@ function update(){
  for(let i=0;i<12;i++){let g=$('grape'+i);g.classList.toggle('current',i===eaten);g.classList.toggle('eaten',i<eaten);$('check'+i).classList.toggle('done',i<eaten);$('check'+i).textContent=i<eaten?'✓':'';}
  if(eaten<12){$('instruction').textContent=`第 ${eaten+1} 声｜吃第 ${eaten+1} 颗葡萄，许下 ${eaten+1} 月的愿望。`;$('tapHint').textContent='点击金色描边的葡萄，完成这一月的愿望';}
 }
-function eat(i){if(i!==eaten)return;bell();eaten++;if(eaten>=12){stopRings();$('ritual').style.display='none';$('final').style.display='block';started=false;}else update();}
-$('start').onclick=makeRitual;
-$('again').onclick=makeRitual;
+function eat(i){if(i!==eaten)return;bell();eaten++;if(eaten>=12){stopRings();update();$('instruction').textContent='十二颗葡萄已完成！';$('tapHint').textContent='新年快乐！';$('final').style.display='block';started=false;$('final').scrollIntoView({behavior:'smooth'});}else update();}
+$('start').onclick=()=>{$('ritual').scrollIntoView({behavior:'smooth'});};
+$('again').onclick=()=>{makeRitual();$('ritual').scrollIntoView({behavior:'smooth'});};
+makeRitual();
 $('listenHome').onclick=()=>bell();
-$('listen').onclick=()=>{bell();if(!ringTimer)startRings()};
+$('listen').onclick=()=>{if(!ringTimer)startRings()};
 $('stop').onclick=stopRings;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRings()});
 for(let i=0;i<34;i++){let s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}

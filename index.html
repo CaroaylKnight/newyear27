@@ -22,6 +22,7 @@ h1{font-family:Georgia,"Songti SC",serif;text-align:center;font-size:21px;letter
 .clock:before{content:"";position:absolute;inset:9px;border:1px solid #b78c3a;border-radius:50%}
 .roman{position:absolute;font-family:Georgia,serif;color:#e8d7a8;font-size:12px}.xii{top:10px;left:50%;transform:translateX(-50%)}.iii{right:12px;top:50%;transform:translateY(-50%)}.vi{bottom:10px;left:50%;transform:translateX(-50%)}.ix{left:12px;top:50%;transform:translateY(-50%)}
 .hand{position:absolute;left:50%;top:50%;width:2px;background:#e8c36b;transform-origin:50% 100%;border-radius:3px}.hand.h1{height:57px;margin-top:-57px;transform:rotate(0deg)}.hand.h2{height:72px;margin-top:-72px;transform:rotate(0deg)}.pin{position:absolute;left:calc(50% - 5px);top:calc(50% - 5px);width:10px;height:10px;background:#f6cf67;border-radius:50%;box-shadow:0 0 12px #f7c75c}
+.hand.h3{height:79px;margin-top:-79px;width:1px;background:#fff0bb;box-shadow:0 0 5px #e9b84d;transform:rotate(0deg)}
 .clock-cap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:linear-gradient(#ffe8a0,#c58b24);box-shadow:0 0 15px #e7b94d}
 .bigtime{text-align:center;font: bold clamp(38px,11vw,52px)/1 Georgia,serif;letter-spacing:2px;color:#f4efdf;text-shadow:0 2px 15px #fff2;margin:10px 0 7px;font-variant-numeric:tabular-nums}
 .date{text-align:center;color:#aeb6ce;font-size:11px;letter-spacing:1px}
@@ -31,7 +32,7 @@ button{font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:
 button.secondary{background:transparent;color:#e5bd60;box-shadow:none}
 button:active{transform:scale(.97)}
 .micro{text-align:center;color:#727e9e;font-size:10px;letter-spacing:1px}
-#ritual{display:block;margin-top:32px;padding-top:24px;border-top:1px solid #b78c3a55} #home{min-height:75svh} html{scroll-behavior:smooth}
+#ritual{display:block;margin-top:28px;padding-top:8px} #home{min-height:0} html{scroll-behavior:smooth}
 .timer{font: bold clamp(40px,12vw,56px)/1 Georgia,serif;text-align:center;letter-spacing:2px;margin:7px 0 6px;font-variant-numeric:tabular-nums}
 .instruction{text-align:center;font-size:13px;color:#e9e4d4;margin:13px 0 14px;min-height:20px}
 .actionrow{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
@@ -62,25 +63,25 @@ button:active{transform:scale(.97)}
  <div class="topline">✦　新年好运仪式　✦</div><div class="moon">☾</div>
  <section id="home">
   <h1>跨年 12 颗葡萄</h1><div class="sub">愿望 · 时间 · 好运</div>
-  <div class="clock-wrap"><div class="clock-cap"></div><div class="clock"><span class="roman xii">XII</span><span class="roman iii">III</span><span class="roman vi">VI</span><span class="roman ix">IX</span><i class="hand h1"></i><i class="hand h2"></i><i class="pin"></i></div></div>
+  <div class="clock-wrap"><div class="clock-cap"></div><div class="clock"><span class="roman xii">XII</span><span class="roman iii">III</span><span class="roman vi">VI</span><span class="roman ix">IX</span><i class="hand h1"></i><i class="hand h2"></i><i class="hand h3"></i><i class="pin"></i></div></div>
   <div class="bigtime" id="homeTime">23:59:59</div>
   <div class="date" id="homeDate">2026 年 12 月 31 日 · 迎接 2027 年</div>
   <div class="note" id="homeNote">愿新的一年，所愿皆所得。</div>
   <div class="buttons"><button id="listenHome">试听钟声</button><button class="secondary" id="start">开始仪式</button></div>
-  <div class="micro">向下滑动 ↓ 即可进入葡萄仪式</div>
+  
  </section>
  <section id="ritual">
-  <div class="timer" id="ritualTime">00:00:01</div>
+  
   <div class="date">跟随钟声 · 十二个月的心愿</div>
   <div class="instruction" id="instruction">第 1 声｜吃第 1 颗葡萄，许下 1 月的愿望。</div>
-  <div class="actionrow"><button id="listen">试听钟声</button><button class="secondary" id="stop">停止播放</button></div>
+  
   <div class="progress" id="progress"></div>
   <div class="grapes" id="grapes"></div>
   <div class="tap-hint" id="tapHint">点击金色描边的葡萄，完成这一月的愿望</div>
   <div class="rules"><b>🍇 仪式说明：</b>提前准备好葡萄，午夜时，跟随钟声依次吃下 12 颗葡萄。每一颗代表新的一年中的一个月份。<br><b>✨ 小提示：</b>每声钟响吃一颗，心中默念当月愿望。请根据自己的节奏慢慢完成，不必着急。</div>
  </section>
  <section class="final" id="final">
-  <div class="clock-wrap"><div class="clock-cap"></div><div class="clock"><span class="roman xii">XII</span><span class="roman iii">III</span><span class="roman vi">VI</span><span class="roman ix">IX</span><i class="hand h1"></i><i class="hand h2"></i><i class="pin"></i></div></div>
+
   <div class="bigtime">2027</div><h2>新年快乐</h2><p>✨ 12 颗葡萄，12 份心愿 ✨<br>愿新的一年，平安喜乐，万事顺遂。<br>愿每一个认真许下的愿望，都有回响。</p>
   <button id="again">再进行一次许愿仪式</button>
  </section>
@@ -92,16 +93,19 @@ const target=new Date(2027,0,1,0,0,0);
 function pad(n){return String(n).padStart(2,'0')}
 function tick(){
  const n=new Date(), time=[n.getHours(),n.getMinutes(),n.getSeconds()].map(pad).join(':');
- $('homeTime').textContent=time; $('ritualTime').textContent=time;
+ $('homeTime').textContent=time;
  $('homeDate').textContent=`${n.getFullYear()} 年 ${n.getMonth()+1} 月 ${n.getDate()} 日`;
  document.querySelectorAll('.hand.h1').forEach(e=>e.style.transform=`rotate(${n.getHours()*30+n.getMinutes()/2}deg)`);
  document.querySelectorAll('.hand.h2').forEach(e=>e.style.transform=`rotate(${n.getMinutes()*6+n.getSeconds()/10}deg)`);
+ document.querySelectorAll('.hand.h3').forEach(e=>e.style.transform=`rotate(${n.getSeconds()*6}deg)`);
 }
 setInterval(tick,250);tick();
 function bell(){
  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let t=audioCtx.currentTime;
- [0,0.18].forEach((d,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=i?1320:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(g);g.connect(audioCtx.destination);o.start(t+d);o.stop(t+d+1.15)});}
- catch(e){}
+ const master=audioCtx.createGain();master.gain.value=.65;master.connect(audioCtx.destination);
+ [[196,.36,3.4],[392,.18,2.7],[470,.13,2.1],[588,.11,1.8],[820,.07,1.1],[1175,.045,.65]].forEach(([f,v,d])=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03);});
+ setTimeout(()=>master.disconnect(),3600);
+ }catch(e){}
 }
 function startRings(){stopRings();let count=1;bell();ringTimer=setInterval(()=>{if(count>=12||eaten>=12){stopRings();return;}bell();count++;},3000)}
 function stopRings(){if(ringTimer){clearInterval(ringTimer);ringTimer=null}}
@@ -121,8 +125,7 @@ $('start').onclick=()=>{$('ritual').scrollIntoView({behavior:'smooth'});};
 $('again').onclick=()=>{makeRitual();$('ritual').scrollIntoView({behavior:'smooth'});};
 makeRitual();
 $('listenHome').onclick=()=>bell();
-$('listen').onclick=()=>{if(!ringTimer)startRings()};
-$('stop').onclick=stopRings;
+
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRings()});
 for(let i=0;i<34;i++){let s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}
 </script>

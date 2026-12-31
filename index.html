@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080d20">
+<title>跨年12颗葡萄</title>
+<style>
+:root{--bg:#080d20;--gold:#e9b84d;--cream:#f4edda;--muted:#9ba4bd}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 25%,#172044 0%,#0b122b 42%,#070b19 100%);min-height:100svh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 8% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 9%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 43%,#9fb5ff 99%,transparent),radial-gradient(1px 1px at 90% 55%,#fff 99%,transparent),radial-gradient(1px 1px at 14% 76%,#fff 99%,transparent),radial-gradient(1px 1px at 65% 82%,#a9baff 99%,transparent);background-size:190px 170px}
+.app{width:min(100%,520px);min-height:100svh;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom));position:relative}
+.topline{text-align:center;color:#c9cde0;font-size:12px;letter-spacing:5px;margin:5px 0 12px}
+h1{font-family:Georgia,"Songti SC",serif;text-align:center;font-size:21px;letter-spacing:3px;font-weight:500;margin:8px 0 4px}
+.sub{text-align:center;color:#aeb5cb;font-size:11px;letter-spacing:5px;margin:12px 0 18px}
+.moon{position:absolute;right:24px;top:62px;color:#f0d58c;font-size:25px}
+.clock-wrap{width:216px;height:216px;margin:4px auto 6px;position:relative;display:grid;place-items:center}
+.clock{width:190px;height:190px;border:2px solid #c99a39;border-radius:50%;box-shadow:0 0 0 5px #111a35,0 0 25px #d3a23b22,inset 0 0 25px #d3a23b12;position:relative}
+.clock:before{content:"";position:absolute;inset:9px;border:1px solid #b78c3a;border-radius:50%}
+.roman{position:absolute;font-family:Georgia,serif;color:#e8d7a8;font-size:12px}.xii{top:10px;left:50%;transform:translateX(-50%)}.iii{right:12px;top:50%;transform:translateY(-50%)}.vi{bottom:10px;left:50%;transform:translateX(-50%)}.ix{left:12px;top:50%;transform:translateY(-50%)}
+.hand{position:absolute;left:50%;top:50%;width:2px;background:#e8c36b;transform-origin:50% 100%;border-radius:3px}.hand.h1{height:57px;margin-top:-57px;transform:rotate(0deg)}.hand.h2{height:72px;margin-top:-72px;transform:rotate(0deg)}.pin{position:absolute;left:calc(50% - 5px);top:calc(50% - 5px);width:10px;height:10px;background:#f6cf67;border-radius:50%;box-shadow:0 0 12px #f7c75c}
+.clock-cap{position:absolute;top:0;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:linear-gradient(#ffe8a0,#c58b24);box-shadow:0 0 15px #e7b94d}
+.bigtime{text-align:center;font: bold clamp(38px,11vw,52px)/1 Georgia,serif;letter-spacing:2px;color:#f4efdf;text-shadow:0 2px 15px #fff2;margin:10px 0 7px;font-variant-numeric:tabular-nums}
+.date{text-align:center;color:#aeb6ce;font-size:11px;letter-spacing:1px}
+.note{text-align:center;color:#e9b84d;font-size:12px;margin:18px 0 16px;min-height:18px}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+button{font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:1px;border-radius:24px;padding:11px 22px;border:1px solid #d5a83f;background:linear-gradient(135deg,#f4ca61,#d99c2d);color:#171426;box-shadow:0 4px 14px #0005;cursor:pointer;touch-action:manipulation}
+button.secondary{background:transparent;color:#e5bd60;box-shadow:none}
+button:active{transform:scale(.97)}
+.micro{text-align:center;color:#727e9e;font-size:10px;letter-spacing:1px}
+#ritual{display:none}
+.timer{font: bold clamp(40px,12vw,56px)/1 Georgia,serif;text-align:center;letter-spacing:2px;margin:7px 0 6px;font-variant-numeric:tabular-nums}
+.instruction{text-align:center;font-size:13px;color:#e9e4d4;margin:13px 0 14px;min-height:20px}
+.actionrow{display:flex;justify-content:center;gap:12px;margin:0 0 16px}
+.actionrow button{padding:10px 19px}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 20px;width:min(280px,78vw);margin:0 auto 16px}
+.check{width:34px;height:34px;border:1px solid #92702f;border-radius:50%;display:grid;place-items:center;color:#d5a640;font-size:17px;margin:auto;transition:.25s}
+.check.done{background:#d5a640;color:#10152a;box-shadow:0 0 13px #d5a64055}
+.grapes{width:min(300px,84vw);height:300px;margin:0 auto 12px;position:relative}
+.grape{position:absolute;width:clamp(51px,15vw,61px);height:clamp(51px,15vw,61px);border-radius:50%;border:1px solid #d9b9ff88;background:radial-gradient(circle at 29% 22%,#f0caff 0%,#c68bf3 27%,#9452ce 65%,#552d91 100%);box-shadow:inset -7px -9px 13px #31165c88,inset 5px 5px 10px #fff5,0 5px 10px #0008;color:#f8eaff;display:grid;place-items:center;font:17px Georgia,serif;text-shadow:0 1px 3px #4d2678;transition:transform .25s,opacity .3s,filter .3s}
+.grape.green{background:radial-gradient(circle at 28% 20%,#e9ffb0,#a8d75a 38%,#568d32 100%);border-color:#d8ef9a;color:#233b1c}
+.grape.current{outline:2px solid #f5c94f;outline-offset:3px;box-shadow:0 0 19px #f4c54d99,inset -7px -9px 13px #31165c88,inset 5px 5px 10px #fff5;transform:scale(1.08);z-index:3}
+.grape.eaten{opacity:0;transform:scale(.3);pointer-events:none}
+.grape:nth-child(1){left:50%;top:0;transform:translateX(-50%)}.grape:nth-child(2){left:31%;top:31px}.grape:nth-child(3){left:50%;top:31px}.grape:nth-child(4){left:69%;top:31px}
+.grape:nth-child(5){left:21%;top:83px}.grape:nth-child(6){left:40%;top:83px}.grape:nth-child(7){left:59%;top:83px}.grape:nth-child(8){left:31%;top:135px}.grape:nth-child(9){left:50%;top:135px}.grape:nth-child(10){left:40%;top:187px}.grape:nth-child(11){left:59%;top:187px}.grape:nth-child(12){left:50%;top:239px}
+.grape.current{transform:scale(1.08)}
+.grape:nth-child(1).current{transform:translateX(-50%) scale(1.08)}
+.rules{background:#11182d;border:1px solid #202943;border-radius:10px;padding:12px 13px;color:#aeb8d0;font-size:10px;line-height:1.8;box-shadow:0 5px 18px #0003}
+.rules b{color:#e8c46a;font-weight:600}
+.tap-hint{text-align:center;font-size:11px;color:#8f9ab6;margin:4px 0 12px}
+.final{display:none;text-align:center;padding-top:25px}.final h2{font:30px Georgia,serif;color:#f3d17a;letter-spacing:3px}.final p{color:#d4d9e7;line-height:1.9;font-size:14px}
+.spark{position:fixed;pointer-events:none;width:3px;height:3px;background:#f7d779;border-radius:50%;box-shadow:0 0 8px #f7d779;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+@media(max-height:720px){.clock-wrap{transform:scale(.83);margin:-10px auto -14px}.sub{margin:8px 0}.note{margin:10px 0}.grapes{height:275px;transform:scale(.9);transform-origin:top center;margin-bottom:-12px}.progress{gap:10px 18px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="topline">✦　新年好运仪式　✦</div><div class="moon">☾</div>
+ <section id="home">
+  <h1>跨年 12 颗葡萄</h1><div class="sub">愿望 · 时间 · 好运</div>
+  <div class="clock-wrap"><div class="clock-cap"></div><div class="clock"><span class="roman xii">XII</span><span class="roman iii">III</span><span class="roman vi">VI</span><span class="roman ix">IX</span><i class="hand h1"></i><i class="hand h2"></i><i class="pin"></i></div></div>
+  <div class="bigtime" id="homeTime">23:59:59</div>
+  <div class="date" id="homeDate">2026 年 12 月 31 日 · 迎接 2027 年</div>
+  <div class="note" id="homeNote">愿新的一年，所愿皆所得。</div>
+  <div class="buttons"><button id="listenHome">试听钟声</button><button class="secondary" id="start">开始仪式</button></div>
+  <div class="micro">建议在午夜 00:00，跟随钟声完成 12 颗葡萄</div>
+ </section>
+ <section id="ritual">
+  <div class="timer" id="ritualTime">00:00:01</div>
+  <div class="date">2027 年 1 月 1 日 · 新年快乐</div>
+  <div class="instruction" id="instruction">第 1 声｜吃第 1 颗葡萄，许下 1 月的愿望。</div>
+  <div class="actionrow"><button id="listen">试听钟声</button><button class="secondary" id="stop">停止播放</button></div>
+  <div class="progress" id="progress"></div>
+  <div class="grapes" id="grapes"></div>
+  <div class="tap-hint" id="tapHint">点击金色描边的葡萄，完成这一月的愿望</div>
+  <div class="rules"><b>🍇 仪式说明：</b>23:59:40 左右开始准备好葡萄，月亮升起时，跟随钟声依次吃下 12 颗葡萄。每一颗代表新的一年中的一个月份。<br><b>✨ 小提示：</b>每声钟响吃一颗，心中默念当月愿望。请根据自己的节奏慢慢完成，不必着急。</div>
+ </section>
+ <section class="final" id="final">
+  <div class="clock-wrap"><div class="clock-cap"></div><div class="clock"><span class="roman xii">XII</span><span class="roman iii">III</span><span class="roman vi">VI</span><span class="roman ix">IX</span><i class="hand h1"></i><i class="hand h2"></i><i class="pin"></i></div></div>
+  <div class="bigtime">2027</div><h2>新年快乐</h2><p>✨ 12 颗葡萄，12 份心愿 ✨<br>愿新的一年，平安喜乐，万事顺遂。<br>愿每一个认真许下的愿望，都有回响。</p>
+  <button id="again">再进行一次许愿仪式</button>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let eaten=0,started=false,audioCtx=null,ringTimer=null,elapsed=0;
+const target=new Date(2027,0,1,0,0,0);
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+ const now=new Date();
+ const diff=target-now;
+ if(diff>0){let s=Math.floor(diff/1000);$('homeTime').textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;$('homeDate').textContent='距离 2027 年 1 月 1 日还有 '+Math.floor(s/3600)+' 小时 '+Math.floor(s%3600/60)+' 分钟';}
+ else if(!started && now.getFullYear()>=2027){$('homeTime').textContent='00:00:00';}
+ if(started){elapsed++;$('ritualTime').textContent=`00:00:${pad(elapsed%60)}`;}
+}
+setInterval(tick,1000);tick();
+function bell(){
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let t=audioCtx.currentTime;
+ [0,0.18].forEach((d,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=i?1320:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(g);g.connect(audioCtx.destination);o.start(t+d);o.stop(t+d+1.15)});}
+ catch(e){}
+}
+function startRings(){stopRings();bell();ringTimer=setInterval(()=>{if(eaten<12)bell();},3000)}
+function stopRings(){if(ringTimer){clearInterval(ringTimer);ringTimer=null}}
+function makeRitual(){
+ $('home').style.display='none';$('final').style.display='none';$('ritual').style.display='block';
+ $('progress').innerHTML='';$('grapes').innerHTML='';
+ for(let i=0;i<12;i++){let c=document.createElement('div');c.className='check';c.id='check'+i;c.textContent='';$('progress').appendChild(c);
+ let g=document.createElement('button');g.className='grape'+(i===6?' green':'');g.textContent=i+1;g.type='button';g.setAttribute('aria-label',`第${i+1}颗葡萄`);g.addEventListener('click',()=>eat(i));g.id='grape'+i;$('grapes').appendChild(g);}
+ eaten=0;elapsed=0;started=true;update();
+}
+function update(){
+ for(let i=0;i<12;i++){let g=$('grape'+i);g.classList.toggle('current',i===eaten);g.classList.toggle('eaten',i<eaten);$('check'+i).classList.toggle('done',i<eaten);$('check'+i).textContent=i<eaten?'✓':'';}
+ if(eaten<12){$('instruction').textContent=`第 ${eaten+1} 声｜吃第 ${eaten+1} 颗葡萄，许下 ${eaten+1} 月的愿望。`;$('tapHint').textContent='点击金色描边的葡萄，完成这一月的愿望';}
+}
+function eat(i){if(i!==eaten)return;bell();eaten++;if(eaten>=12){stopRings();$('ritual').style.display='none';$('final').style.display='block';started=false;}else update();}
+$('start').onclick=makeRitual;
+$('again').onclick=makeRitual;
+$('listenHome').onclick=()=>bell();
+$('listen').onclick=()=>{bell();if(!ringTimer)startRings()};
+$('stop').onclick=stopRings;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRings()});
+for(let i=0;i<34;i++){let s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(s)}
+</script>
+</body></html>
